@@ -1,0 +1,25 @@
+[Unit]
+Description=Scout Drone Autonomy Service
+After=network.target network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=jetsonorinnano
+Group=jetsonorinnano
+WorkingDirectory=/home/jetsonorinnano/scout_plan
+# Run network setup as root first with a separate permissive service or via sudo (but sudo requires password).
+# Better approach: We made setup_network.sh executable.
+# However, 'ip' command needs root.
+# PROPOSAL: Split services. 
+# BUT fast fix: Keep running as root but force Python Path.
+# ACTUALLY: Running as user is better for libraries, but network needs root.
+# HYBRID: Run service as root, but point PYTHONPATH to user site-packages.
+Environment="PYTHONPATH=/home/jetsonorinnano/.local/lib/python3.10/site-packages"
+ExecStartPre=/bin/bash /home/jetsonorinnano/scout_plan/setup_network.sh
+ExecStart=/usr/bin/python3 /home/jetsonorinnano/scout_plan/scout_service.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

@@ -11,7 +11,7 @@ CORS(app)
 # Force threading mode for stability
 socketio = SocketIO(app, cors_allowed_origins="*", async_mode='threading')
 
-BROKER = os.getenv('MQTT_BROKER', 'mqtt')
+BROKER = os.getenv('MQTT_BROKER', '127.0.0.1')
 TOPIC_MISSION = "nidar/scout/mission"
 TOPIC_TELEM_SCOUT = "nidar/scout/telemetry"
 TOPIC_TELEM_DELIVERY = "nidar/delivery/telemetry"

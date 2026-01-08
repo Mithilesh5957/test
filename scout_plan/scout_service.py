@@ -15,8 +15,8 @@ import paho.mqtt.client as mqtt
 
 # --- Configuration ---
 MAVLINK_CONNECTION = "udpin:127.0.0.1:14551"
-# connection to localhost since we are moving the broker to the Jetson
-MQTT_BROKER = "127.0.0.1" 
+# REVERTED: Pointing to Laptop (GCS) for Hybrid Mode
+MQTT_BROKER = "100.126.45.22" 
 MQTT_PORT = 1883
 MQTT_TOPIC_DETECTIONS = "scout/detections"
 MQTT_TOPIC_STATUS = "scout/status"
